@@ -4,8 +4,12 @@ Estado inicial: candidato, no aprobado. El entorno de implementación carece de 
 - Commit de implementación: `91ea3b20262c08523fc8766ae7af57a5923264a7`.
 - Node.js 22.16.0: `node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/*.test.ts`.
 - 9 aprobadas, 0 fallidas, 0 omitidas. Archivos de simulación, configuración, tipos y pruebas contrastados mediante `git hash-object` con los blobs de GitHub.
-- GitHub Actions: https://github.com/dtoro-dev/nexshift/actions/runs/49927758266. Al consultar, instalación pnpm, test y typecheck completados correctamente; build en curso, lint y E2E pendientes. No se confirma aún el resultado integral.
+- GitHub Actions: https://github.com/dtoro-dev/nexshift/actions/runs/49927758266. Instalación, 9/9 unitarias, typecheck, build y lint aprobados. Playwright no pudo instalar Chromium en Ubuntu 26.04; E2E omitido.
 - No se generó ni se publicó el lockfile en el entorno local; debe fijarse tras instalación. Integración SDK y QA manual siguen pendientes.
+## Incidencias de entorno — 16/12/2026
+- Windows: 9/9 unitarias aprobadas con Node 26.13.1; fuera de la matriz soportada. `pnpm self-update` cambió el gestor del proyecto de 10.28.2 a 12.29.0 y dejó dependencias incompletas al bloquear dos publicaciones recientes (`is-core-module@2.19.0`, `ws@8.23.3`). Typecheck, build, lint y arranque locales no aprobados.
+- Corrección: mantener pnpm 10.28.2, fijar `minimumReleaseAge: 1440` en workspace, regenerar lockfile desde instalación limpia y usar Node 22 o 24. No desactivar políticas de seguridad.
+- CI: fijar Ubuntu 24.04 para Playwright 1.58.2. Pendiente de nueva ejecución y QA local. No se modifican mecánicas ni versión.
 ## Checklist manual
 - [ ] Instalar dependencias y generar lockfile.
 - [ ] Ejecutar test, typecheck, build, lint y E2E.

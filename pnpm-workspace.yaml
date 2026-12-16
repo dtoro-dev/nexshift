@@ -1,3 +1,6 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+# Keep newly published dependencies out of fresh resolutions for 24 hours.
+minimumReleaseAge: 1440
