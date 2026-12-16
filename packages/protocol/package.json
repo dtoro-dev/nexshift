@@ -1,0 +1,10 @@
+{
+  "name": "@nexshift/protocol",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@colyseus/schema": "4.0.8"
+  }
+}

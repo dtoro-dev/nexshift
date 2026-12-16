@@ -1,0 +1,6 @@
+# Arquitectura — Fundaciones
+Monorepo pnpm, TypeScript. apps/web: React para conexión y HUD, Babylon para renderizado independiente. apps/game-server: Node y Colyseus, estado autoritativo. packages/shared: contratos puros. packages/game-config: versión, límites, velocidades y frecuencias. packages/simulation: paso fijo y validación. packages/protocol: schema de estado y tipo de mensaje. packages/assets: registro de procedencia.
+Cliente envía solo ejes normalizados, salto y secuencia; servidor calcula posiciones y difunde parches. Escenario plano de 30 × 20 m, geometría procedural. Sin colisión entre jugadores; límites y suelo compartidos. Cámara orbitando al personaje. Sin persistencia.
+Decisiones: Node 22/24, Babylon 9.40.0, React 19.2.4, Vite 7.3.7, TypeScript 5.9.3, Colyseus core 0.17.32, SDK 0.17.26, schema 4.0.8, ws 0.17.9. Versiones directas fijadas según documentación y referencias públicas; compatibilidad de instalación y dependencias transitivas no verificada. Vitest queda instalado como herramienta prevista; las pruebas unitarias iniciales usan node:test para poder ejecutarlas sin dependencias.
+Referencias: https://docs.colyseus.io/migrating/0.17 ; https://0-17.docs.colyseus.io/state/schema ; https://www.npmjs.com/package/@babylonjs/core ; https://vite.dev/guide/.
+Pendiente: generar lockfile real, ejecutar build y confirmar compatibilidad.

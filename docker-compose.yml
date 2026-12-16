@@ -1,0 +1,15 @@
+services:
+  game-server:
+    image: node:22-bookworm-slim
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - modules:/workspace/node_modules
+    environment:
+      HOST: 0.0.0.0
+      PORT: 2567
+    ports:
+      - "127.0.0.1:2567:2567"
+    command: sh -c "corepack enable && pnpm install --no-frozen-lockfile && pnpm --filter @nexshift/game-server start"
+volumes:
+  modules:

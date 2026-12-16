@@ -1,0 +1,25 @@
+{
+  "name": "@nexshift/web",
+  "private": true,
+  "version": "0.1.0-dev.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0",
+    "@colyseus/sdk": "0.17.26",
+    "@nexshift/game-config": "workspace:*",
+    "@nexshift/protocol": "workspace:*",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "vite": "7.3.7"
+  }
+}

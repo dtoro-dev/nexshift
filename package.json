@@ -1,0 +1,33 @@
+{
+  "name": "nexshift",
+  "private": true,
+  "version": "0.1.0-dev.1",
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22.13.0 <23 || >=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @nexshift/web --filter @nexshift/game-server dev",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm typecheck && pnpm --filter @nexshift/web build",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/*.test.ts",
+    "test:integration": "tsx tests/integration/network.ts",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "0.17.26",
+    "@playwright/test": "1.58.2",
+    "@types/node": "22.19.15",
+    "@eslint/js": "9.39.2",
+    "eslint": "9.39.2",
+    "prettier": "3.8.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.54.0",
+    "vitest": "3.2.4"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@nexshift/game-server",
+  "private": true,
+  "version": "0.1.0-dev.1",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.17.32",
+    "@colyseus/ws-transport": "0.17.9",
+    "@colyseus/schema": "4.0.8",
+    "@nexshift/game-config": "workspace:*",
+    "@nexshift/protocol": "workspace:*",
+    "@nexshift/shared": "workspace:*",
+    "@nexshift/simulation": "workspace:*"
+  }
+}

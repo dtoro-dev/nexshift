@@ -1,0 +1,11 @@
+{
+  "name": "@nexshift/simulation",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@nexshift/game-config": "workspace:*",
+    "@nexshift/shared": "workspace:*"
+  }
+}
