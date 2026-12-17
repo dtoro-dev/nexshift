@@ -30,3 +30,12 @@ Estado inicial: candidato, no aprobado. El entorno de implementación carece de 
 - [ ] Reconectar como sesión nueva.
 - [ ] Detener servidor y observar estado de desconexión.
 Registrar versión, commit, resultados reales e incidencias. No cerrar dev.1 sin aprobación.
+
+## QA manual del propietario — 17/12/2026
+- Versión 0.1.0-dev.1, commit 37ab85e. 13/14 aprobadas, 1 fallida, 0 pendientes.
+- APROBADO: versión, escenario 3D, dos navegadores independientes, personajes diferenciados, movimiento, rotación de cámara mediante mouse, salto y aterrizaje, salto remoto, límites, detener movimiento al perder foco, eliminar personaje al desconectar, reconectar, detectar caída del servidor.
+- FALLIDO: acercar y alejar cámara; funciona el zoom pero también se desplaza verticalmente la página.
+- CI del commit 37ab85e: https://github.com/dtoro-dev/nexshift/actions/runs/49984414860 — instalación, unitarias, schema, typecheck, build, lint, Chromium y E2E aprobados. La prueba SDK separada no figura en ese pipeline.
+- NX-005: conflicto rueda del mouse / scroll. Corrección: listener wheel no pasivo en canvas, preventDefault sin detener propagación a Babylon; eliminar listener al desmontar. Añadida regresión Playwright de zoom en ambas direcciones y scroll fuera del canvas. Revalidación pendiente.
+- Observación de usabilidad: mantener clic para rotación de cámara es comportamiento provisional; Pointer Lock queda planificado para 0.2.0, no se introduce ahora.
+- Lockfile pendiente de revisión y versionado. No cerrar Fundaciones hasta revalidar NX-005 y lockfile.

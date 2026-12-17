@@ -15,6 +15,9 @@ export function mountGame(canvas: HTMLCanvasElement, room: GameRoom) {
   camera.panningSensibility = 0;
   camera.attachControl(canvas, true);
   camera.inputs.removeByType("ArcRotateCameraKeyboardMoveInput");
+  // Babylon handles the wheel for camera zoom; suppress only the canvas default scroll.
+  const preventCanvasScroll = (event: WheelEvent) => event.preventDefault();
+  canvas.addEventListener("wheel", preventCanvasScroll, { passive: false });
   const mat = (name: string, color: string) => {
     const m = new StandardMaterial(name, scene);
     m.diffuseColor = Color3.FromHexString(color);
@@ -103,6 +106,9 @@ export function mountGame(canvas: HTMLCanvasElement, room: GameRoom) {
     const own = avatars.get(room.sessionId);
     if (own) camera.target.copyFrom(own.mesh.position);
     scene.render();
+    // Read-only visual diagnostic for regression tests; never part of network state.
+    const radius = camera.radius.toFixed(3);
+    if (canvas.dataset.cameraRadius !== radius) canvas.dataset.cameraRadius = radius;
   });
   canvas.focus();
   return () => {
@@ -112,6 +118,8 @@ export function mountGame(canvas: HTMLCanvasElement, room: GameRoom) {
     window.removeEventListener("blur", clear); canvas.removeEventListener("blur", clear);
     document.removeEventListener("visibilitychange", visibility);
     window.removeEventListener("resize", resize);
+    canvas.removeEventListener("wheel", preventCanvasScroll);
+    delete canvas.dataset.cameraRadius;
     engine.stopRenderLoop(); scene.dispose(); engine.dispose();
   };
 }
