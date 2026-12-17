@@ -46,3 +46,10 @@ Registrar versión, commit, resultados reales e incidencias. No cerrar dev.1 sin
 - CI del mismo commit: https://github.com/dtoro-dev/nexshift/actions/runs/49985400295 — todas las etapas aprobadas, 9 unitarias, 1 prueba schema y 2 E2E Playwright (2/2, 10.3 s). Prueba SDK independiente no ejecutada en ese pipeline.
 - Pointer Lock sigue pendiente para 0.2.0: el propietario confirma rotación mediante clic sostenido; no reabre NX-005.
 - Lockfile existe localmente sin seguimiento Git. Pendiente revisar, validar instalación congelada, versionar y ejecutar CI con lockfile congelado antes de preparar 0.1.0. No merge ni cierre de versión todavía.
+
+## NX-006 — Auditoría de dependencias, 17/12/2026
+- El propietario validó `pnpm install --frozen-lockfile` con pnpm 10.28.2 (8 workspaces); publicó pnpm-lock.yaml en e389ffb. Node 26.13.1 continúa fuera de la matriz. Los scripts de instalación esbuild y msgpackr-extract fueron omitidos por política; no se autorizaron indiscriminadamente.
+- `pnpm audit`: 11 avisos (4 críticos, 6 moderados, 1 bajo). Vitest (GHSA-5xrq-8626-4rwp, GHSA-82fw-gwwq-j7x9), Tinypool (GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr), Vite (GHSA-p4f5-76q4-ffq7), @vitest/mocker (GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8), minimatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4), semver (GHSA-rfgr-cjwv-66j6) y esbuild (GHSA-g7r4-m6w7-qqqr).
+- Bloqueada liberación 0.1.0 y merge hasta corregir y reauditar. No hay evidencia de explotación. Mantener servidores dev en loopback, detener mientras se actualizan dependencias.
+- Propuesta focalizada: retirar temporalmente Vitest 3.2.4 (las pruebas actuales usan node:test y Playwright), Vite 7.3.8, typescript-eslint 8.75.0, tsx 4.23.16, override específico @pm2/io>semver 7.8.6 y revisar árbol resuelto. Mantener minimumReleaseAge: 1440 y pnpm 10.28.2. La propuesta no acredita resolución ni compatibilidad hasta instalar y probar. No modificar Colyseus, Babylon ni React.
+- El nuevo lockfile debe ser generado por pnpm, validado con instalación congelada, auditado, y publicado junto a los manifiestos. CI congelado y prueba SDK pendientes. No avanzar a 0.2.0.
