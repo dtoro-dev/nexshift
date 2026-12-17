@@ -12,11 +12,31 @@ jobs:
         with:
           node-version: '22'
       - run: corepack enable
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit
       - run: pnpm test
       - run: pnpm exec tsx --test tests/integration/schema.test.ts
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm lint
+      - name: Real server SDK integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=2568 HOST=127.0.0.1 setsid pnpm --filter @nexshift/game-server start > "$RUNNER_TEMP/nexshift-sdk.log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill -- "-$server_pid" 2>/dev/null || true
+            cat "$RUNNER_TEMP/nexshift-sdk.log"
+          }
+          trap cleanup EXIT
+          ready=0
+          for attempt in {1..60}; do
+            if ! kill -0 "$server_pid" 2>/dev/null; then exit 1; fi
+            if (echo > /dev/tcp/127.0.0.1/2568) 2>/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+          TEST_GAME_URL=ws://127.0.0.1:2568 timeout 60s pnpm test:integration
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
