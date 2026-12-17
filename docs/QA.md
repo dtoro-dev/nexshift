@@ -10,6 +10,10 @@ Estado inicial: candidato, no aprobado. El entorno de implementación carece de 
 - Windows: 9/9 unitarias aprobadas con Node 26.13.1; fuera de la matriz soportada. `pnpm self-update` cambió el gestor del proyecto de 10.28.2 a 12.29.0 y dejó dependencias incompletas al bloquear dos publicaciones recientes (`is-core-module@2.19.0`, `ws@8.23.3`). Typecheck, build, lint y arranque locales no aprobados.
 - Corrección: mantener pnpm 10.28.2, fijar `minimumReleaseAge: 1440` en workspace, regenerar lockfile desde instalación limpia y usar Node 22 o 24. No desactivar políticas de seguridad.
 - CI: fijar Ubuntu 24.04 para Playwright 1.58.2. Pendiente de nueva ejecución y QA local. No se modifican mecánicas ni versión.
+## Incidencia de arranque — 17/12/2026
+- CI https://github.com/dtoro-dev/nexshift/actions/runs/49928571454: instalación, unitarias, typecheck, build, lint e instalación Chromium aprobados; E2E falla antes de iniciar servidor: annotations.ts:281, TypeError reading constructor, __decorateElement en packages/protocol/src/index.ts.
+- Windows: interfaz Vite visible (0.1.0-dev.1), conexión devuelve MatchMakeError: Failed to fetch y terminal señala annotations.ts:281. El servidor no arranca.
+- Corrección: registrar campos Colyseus explícitamente mediante la función type sobre el prototipo; declarar campos sin emitir propiedades y asignar valores después de super(). Se conserva el contrato de red. Añadida prueba de carga de schema con tsx en CI. Nueva ejecución y prueba real pendientes; no se cambia de versión.
 ## Checklist manual
 - [ ] Instalar dependencias y generar lockfile.
 - [ ] Ejecutar test, typecheck, build, lint y E2E.
