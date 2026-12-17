@@ -39,3 +39,10 @@ Registrar versión, commit, resultados reales e incidencias. No cerrar dev.1 sin
 - NX-005: conflicto rueda del mouse / scroll. Corrección: listener wheel no pasivo en canvas, preventDefault sin detener propagación a Babylon; eliminar listener al desmontar. Añadida regresión Playwright de zoom en ambas direcciones y scroll fuera del canvas. Revalidación pendiente.
 - Observación de usabilidad: mantener clic para rotación de cámara es comportamiento provisional; Pointer Lock queda planificado para 0.2.0, no se introduce ahora.
 - Lockfile pendiente de revisión y versionado. No cerrar Fundaciones hasta revalidar NX-005 y lockfile.
+
+## Revalidación NX-005 — 17/12/2026
+- Commit evaluado: d117c5e. QA focalizado del propietario: 7/7 aprobadas, 0 fallidas, 0 pendientes: acercar, alejar, bloquear scroll sobre canvas, permitir scroll fuera, conservar rotación, movimiento y salto, sincronización entre navegadores. NX-005 resuelta. Resultado funcional consolidado del alcance original: 14/14 (13 iniciales y caso corregido); no es una nueva ejecución completa de las 14 pruebas.
+- Windows, Node 26.13.1 y pnpm 10.28.2: test 9/9, typecheck de ambas apps, build Vite y lint aprobados. Node 26 continúa fuera de engines; no se modifica la matriz. Build advierte chunk principal 7717.10 kB (gzip 1750.60 kB); optimización pendiente, sin error de build.
+- CI del mismo commit: https://github.com/dtoro-dev/nexshift/actions/runs/49985400295 — todas las etapas aprobadas, 9 unitarias, 1 prueba schema y 2 E2E Playwright (2/2, 10.3 s). Prueba SDK independiente no ejecutada en ese pipeline.
+- Pointer Lock sigue pendiente para 0.2.0: el propietario confirma rotación mediante clic sostenido; no reabre NX-005.
+- Lockfile existe localmente sin seguimiento Git. Pendiente revisar, validar instalación congelada, versionar y ejecutar CI con lockfile congelado antes de preparar 0.1.0. No merge ni cierre de versión todavía.
